@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaVote | Web3 Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <header>
+        <div class="logo">
+            <span class="glitch">METAVOTE</span>
+            <span class="network-tag">BSC TESTNET</span>
+        </div>
+        <div class="wallet-section">
+            <div id="wallet" class="address-display">Not connected</div>
+            <button class="connect-glow" onclick="connect()">CONNECT WALLET</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="voting-panel">
+            <div class="panel-header">
+                <h2>Active Proposals</h2>
+                <div id="status" class="live-indicator">Ready</div>
+            </div>
+            
+            <div id="proposals" class="proposal-container">
+                <div class="placeholder-text">Please connect your wallet to see proposals...</div>
+            </div>
+        </section>
+
+        <aside class="side-panel">
+            <div class="glass-card winner-box">
+                <h3>Current Winner</h3>
+                <div id="winner" class="winner-display">---</div>
+                <button class="action-btn gold" onclick="winner()">REFRESH RESULTS</button>
+            </div>
+
+            <div class="glass-card admin-box">
+                <div class="admin-badge">GOVERNANCE</div>
+                <h3>Admin Console</h3>
+                <div class="input-group">
+                    <input id="addr" placeholder="Voter address (0x...)">
+                    <button class="action-btn blue" onclick="giveRight()">GRANT PERMISSION</button>
+                </div>
+            </div>
+
+            <div class="glass-card delegate-box">
+                <h3>Delegate Vote</h3>
+                <div class="input-group">
+                    <input id="delegateAddr" placeholder="Proxy address (0x...)">
+                    <button class="action-btn purple" onclick="delegateVote()">DELEGATE</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.7.0/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
